@@ -464,21 +464,29 @@ select option { background: white; }
     </div>
 
     <div class="field">
-      <label class="field-label">What is your primary goal right now? <span class="req">*</span></label>
+      <label class="field-label">What are your top 3 goals? <span class="req">*</span></label>
+      <div class="field-hint">Select up to 3</div>
       <div class="options" id="primaryGoal">
-        <label class="option"><input type="radio" name="primaryGoal" value="Build strength"><div class="option-dot"></div><span class="option-text">Build strength</span></label>
-        <label class="option"><input type="radio" name="primaryGoal" value="Build muscle"><div class="option-dot"></div><span class="option-text">Build muscle</span></label>
-        <label class="option"><input type="radio" name="primaryGoal" value="Lose body fat"><div class="option-dot"></div><span class="option-text">Lose body fat</span></label>
-        <label class="option"><input type="radio" name="primaryGoal" value="Improve athletic performance"><div class="option-dot"></div><span class="option-text">Improve athletic performance</span></label>
-        <label class="option"><input type="radio" name="primaryGoal" value="Improve posture and movement quality"><div class="option-dot"></div><span class="option-text">Improve posture and movement quality</span></label>
-        <label class="option"><input type="radio" name="primaryGoal" value="General health and fitness"><div class="option-dot"></div><span class="option-text">General health and fitness</span></label>
-        <label class="option"><input type="radio" name="primaryGoal" value="Other"><div class="option-dot"></div><span class="option-text">Other</span></label>
+        <label class="option"><input type="checkbox" value="Build strength"><div class="option-check"></div><span class="option-text">Build strength</span></label>
+        <label class="option"><input type="checkbox" value="Build muscle"><div class="option-check"></div><span class="option-text">Build muscle</span></label>
+        <label class="option"><input type="checkbox" value="Lose body fat"><div class="option-check"></div><span class="option-text">Lose body fat</span></label>
+        <label class="option"><input type="checkbox" value="Improve athletic performance"><div class="option-check"></div><span class="option-text">Improve athletic performance</span></label>
+        <label class="option"><input type="checkbox" value="Improve posture and movement quality"><div class="option-check"></div><span class="option-text">Improve posture and movement quality</span></label>
+        <label class="option"><input type="checkbox" value="General health and fitness"><div class="option-check"></div><span class="option-text">General health and fitness</span></label>
+        <label class="option"><input type="checkbox" value="Pain reduction or injury prevention"><div class="option-check"></div><span class="option-text">Pain reduction or injury prevention</span></label>
+        <label class="option"><input type="checkbox" value="Other"><div class="option-check"></div><span class="option-text">Other</span></label>
       </div>
     </div>
 
     <div class="field">
-      <label class="field-label">Describe your goal in your own words <span class="req">*</span></label>
-      <div class="field-hint">What does success look like for you in 3–6 months?</div>
+      <label class="field-label">If you could only measure success one way in 6 months, what would it be? <span class="req">*</span></label>
+      <div class="field-hint">This helps me know what to optimise for above everything else</div>
+      <textarea id="northStar" placeholder="e.g. I want to feel strong enough to keep up with my kids without getting winded. / I want to deadlift my bodyweight. / I want my back to stop hurting by the end of the day." style="min-height:80px"></textarea>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Describe your goals in your own words</label>
+      <div class="field-hint">Anything else about what you're hoping to achieve</div>
       <textarea id="goalWords" placeholder="e.g. I want to feel stronger and more confident in my body. I'd love to be able to do a pull-up by the end of the year..."></textarea>
     </div>
 
@@ -864,6 +872,14 @@ document.querySelectorAll('.option input[type=radio]').forEach(input => {
 // Checkbox options
 document.querySelectorAll('.option input[type=checkbox]').forEach(input => {
   input.addEventListener('change', () => {
+    // Enforce max 3 for primaryGoal
+    if (input.closest('#primaryGoal')) {
+      const checked = document.querySelectorAll('#primaryGoal input[type=checkbox]:checked');
+      if (checked.length > 3) {
+        input.checked = false;
+        return;
+      }
+    }
     input.closest('.option').classList.toggle('selected', input.checked);
   });
 });
@@ -909,7 +925,8 @@ function gatherData() {
     phone: val('phone'),
     referral: val('referral'),
     // Section 2
-    primaryGoal: radio('primaryGoal'),
+    primaryGoal: checks('primaryGoal').join(', ') || 'not answered',
+    northStar: val('northStar'),
     goalWords: val('goalWords'),
     specificGoal: val('specificGoal'),
     motivation: scale('motivationScale'),
@@ -963,6 +980,7 @@ Referred by: ${d.referral || 'not answered'}
 
 SECTION 2 — GOALS
 Primary goal: ${d.primaryGoal}
+North star metric: ${d.northStar || 'not provided'}
 Goal in their words: ${d.goalWords || 'not provided'}
 Specific ability goal: ${d.specificGoal || 'not provided'}
 Motivation level: ${d.motivation}/10
