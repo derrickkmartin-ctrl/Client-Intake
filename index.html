@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#f5f0e8">
+<title>Strength Training Intake</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f0e8;
+  --surface: #ffffff;
+  --surface2: #ede8df;
+  --ink: #1c1a16;
+  --ink2: #5a5650;
+  --ink3: #9a9488;
+  --accent: #2d5a3d;
+  --accent-lt: #e8f0eb;
+  --accent2: #8b4513;
+  --border: rgba(28,26,22,0.12);
+  --border2: rgba(28,26,22,0.20);
+  --radius: 12px;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --mono: 'DM Mono', monospace;
+  --sans: 'Jost', sans-serif;
+  --max: 600px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-weight: 300;
+  min-height: 100vh;
+  padding-bottom: 60px;
+}
+
+/* ── HERO ── */
+.hero {
+  background: var(--accent);
+  padding: 52px 28px 36px;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; left: 0; right: 0;
+  height: 24px;
+  background: var(--bg);
+  clip-path: ellipse(55% 100% at 50% 100%);
+}
+.hero-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 10px;
+}
+.hero-title {
+  font-family: var(--serif);
+  font-size: 38px;
+  font-weight: 300;
+  color: white;
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+.hero-title em { font-style: italic; }
+.hero-sub {
+  font-size: 14px;
+  color: rgba(255,255,255,0.72);
+  line-height: 1.7;
+  font-weight: 300;
+  max-width: 440px;
+}
+
+/* ── PROGRESS ── */
+.progress-wrap {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 20px 28px 0;
+}
+.progress-bar-track {
+  height: 3px;
+  background: var(--surface2);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), #4a7a5e);
+  border-radius: 3px;
+  transition: width .5s cubic-bezier(.4,0,.2,1);
+  width: 0%;
+}
+.progress-text {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink3);
+  display: flex;
+  justify-content: space-between;
+}
+
+/* ── FORM WRAPPER ── */
+.form-wrap {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ── SECTION ── */
+.section {
+  display: none;
+  animation: fadeUp .3s ease;
+}
+.section.active { display: block; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.section-header {
+  padding: 32px 0 20px;
+}
+.section-num {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--accent);
+  letter-spacing: .08em;
+  margin-bottom: 4px;
+}
+.section-title {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--ink);
+  line-height: 1.15;
+  margin-bottom: 6px;
+}
+.section-sub {
+  font-size: 13px;
+  color: var(--ink2);
+  line-height: 1.6;
+}
+
+/* ── FIELDS ── */
+.field {
+  margin-bottom: 22px;
+}
+.field-label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  margin-bottom: 8px;
+}
+.field-label .req { color: var(--accent2); }
+.field-hint {
+  font-size: 12px;
+  color: var(--ink3);
+  margin-bottom: 8px;
+  font-style: italic;
+}
+
+input[type=text],
+input[type=email],
+input[type=tel],
+input[type=date],
+textarea,
+select {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--ink);
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(45,90,61,0.08);
+}
+textarea { resize: none; line-height: 1.6; min-height: 90px; }
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239a9488' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 40px;
+}
+select option { background: white; }
+
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* ── RADIO / CHECKBOX OPTIONS ── */
+.options { display: flex; flex-direction: column; gap: 8px; }
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: all .15s;
+  user-select: none;
+}
+.option:active { transform: scale(0.99); }
+.option.selected {
+  border-color: var(--accent);
+  background: var(--accent-lt);
+}
+.option input { display: none; }
+.option-dot {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border2);
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .15s;
+}
+.option.selected .option-dot {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.option.selected .option-dot::after {
+  content: '';
+  width: 6px; height: 6px;
+  background: white;
+  border-radius: 50%;
+}
+.option-check {
+  width: 18px; height: 18px;
+  border-radius: 4px;
+  border: 1.5px solid var(--border2);
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .15s;
+}
+.option.selected .option-check {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.option.selected .option-check::after {
+  content: '✓';
+  color: white;
+  font-size: 11px;
+  font-weight: 500;
+}
+.option-text {
+  font-size: 14px;
+  color: var(--ink);
+  font-weight: 400;
+  line-height: 1.4;
+}
+.option.selected .option-text { color: var(--accent); font-weight: 500; }
+
+/* ── CHECKBOX GRID ── */
+.checkbox-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+/* ── SCALE ── */
+.scale-wrap { display: flex; flex-direction: column; gap: 8px; }
+.scale-labels {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink3);
+}
+.scale-btns { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; }
+.scale-btn {
+  aspect-ratio: 1;
+  border-radius: 6px;
+  border: 1px solid var(--border2);
+  background: var(--surface);
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink2);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .15s;
+}
+.scale-btn.selected {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+  font-weight: 500;
+}
+
+/* ── NAV ── */
+.nav-wrap {
+  max-width: var(--max);
+  margin: 28px auto 0;
+  padding: 0 20px;
+  display: flex;
+  gap: 12px;
+}
+.btn {
+  flex: 1;
+  padding: 15px;
+  border-radius: var(--radius);
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: all .15s;
+}
+.btn:active { transform: scale(0.98); }
+.btn-back {
+  background: var(--surface2);
+  color: var(--ink2);
+  border: 1px solid var(--border);
+  flex: 0 0 auto;
+  padding: 15px 22px;
+}
+.btn-next { background: var(--accent); color: white; }
+.btn-submit { background: var(--accent2); color: white; }
+
+/* ── THANK YOU ── */
+#thank-you { display: none; }
+#thank-you.active { display: block; }
+.thankyou-wrap {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 48px 28px;
+  text-align: center;
+}
+.thankyou-icon {
+  width: 72px; height: 72px;
+  background: var(--accent-lt);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px;
+  margin: 0 auto 24px;
+}
+.thankyou-title {
+  font-family: var(--serif);
+  font-size: 32px;
+  font-style: italic;
+  font-weight: 300;
+  margin-bottom: 12px;
+}
+.thankyou-sub {
+  font-size: 14px;
+  color: var(--ink2);
+  line-height: 1.7;
+}
+
+/* ── DIVIDER ── */
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 24px 0;
+}
+
+/* ── CONFIDENTIAL NOTE ── */
+.conf-note {
+  background: var(--accent-lt);
+  border: 1px solid rgba(45,90,61,.15);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  font-size: 12px;
+  color: var(--accent);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+/* ── CONDITIONAL REVEAL ── */
+.conditional { display: none; margin-top: 10px; }
+.conditional.show { display: block; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-label">Strength Training</div>
+  <h1 class="hero-title"><em>Client Intake</em><br>Questionnaire</h1>
+  <p class="hero-sub">Your answers allow me to design a program that is safe, effective, and tailored specifically to you. All information is kept strictly confidential.</p>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-bar-track">
+    <div class="progress-bar-fill" id="progressFill"></div>
+  </div>
+  <div class="progress-text">
+    <span id="progressSection">Section 1 of 6</span>
+    <span id="progressPct">0%</span>
+  </div>
+</div>
+
+<div class="form-wrap">
+
+  <!-- ── SECTION 1: ABOUT YOU ── -->
+  <div class="section active" id="sec-1">
+    <div class="section-header">
+      <div class="section-num">01 / 06</div>
+      <div class="section-title">About you</div>
+      <div class="section-sub">Let's start with the basics.</div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Full name <span class="req">*</span></label>
+      <input type="text" id="fullName" placeholder="Your full name" autocomplete="name">
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label class="field-label">Date of birth</label>
+        <input type="text" id="dob" placeholder="MM/DD/YYYY">
+      </div>
+      <div class="field">
+        <label class="field-label">Pronouns <span style="color:var(--ink3);font-style:italic">(optional)</span></label>
+        <input type="text" id="pronouns" placeholder="e.g. she/her">
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Email address <span class="req">*</span></label>
+      <input type="email" id="email" placeholder="your@email.com" autocomplete="email" inputmode="email">
+    </div>
+
+    <div class="field">
+      <label class="field-label">Phone number</label>
+      <input type="tel" id="phone" placeholder="(555) 000-0000" autocomplete="tel" inputmode="tel">
+    </div>
+
+    <div class="field">
+      <label class="field-label">How did you hear about me?</label>
+      <select id="referral">
+        <option value="">Select</option>
+        <option>Referral from a friend or family member</option>
+        <option>Referral from a healthcare provider</option>
+        <option>Instagram / social media</option>
+        <option>Google search</option>
+        <option>Other</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- ── SECTION 2: GOALS ── -->
+  <div class="section" id="sec-2">
+    <div class="section-header">
+      <div class="section-num">02 / 06</div>
+      <div class="section-title">Your goals</div>
+      <div class="section-sub">Understanding what you're working toward helps me build a program that actually fits your life.</div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">What is your primary goal right now? <span class="req">*</span></label>
+      <div class="options" id="primaryGoal">
+        <label class="option"><input type="radio" name="primaryGoal" value="Build strength"><div class="option-dot"></div><span class="option-text">Build strength</span></label>
+        <label class="option"><input type="radio" name="primaryGoal" value="Build muscle"><div class="option-dot"></div><span class="option-text">Build muscle</span></label>
+        <label class="option"><input type="radio" name="primaryGoal" value="Lose body fat"><div class="option-dot"></div><span class="option-text">Lose body fat</span></label>
+        <label class="option"><input type="radio" name="primaryGoal" value="Improve athletic performance"><div class="option-dot"></div><span class="option-text">Improve athletic performance</span></label>
+        <label class="option"><input type="radio" name="primaryGoal" value="Improve posture and movement quality"><div class="option-dot"></div><span class="option-text">Improve posture and movement quality</span></label>
+        <label class="option"><input type="radio" name="primaryGoal" value="General health and fitness"><div class="option-dot"></div><span class="option-text">General health and fitness</span></label>
+        <label class="option"><input type="radio" name="primaryGoal" value="Other"><div class="option-dot"></div><span class="option-text">Other</span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Describe your goal in your own words <span class="req">*</span></label>
+      <div class="field-hint">What does success look like for you in 3–6 months?</div>
+      <textarea id="goalWords" placeholder="e.g. I want to feel stronger and more confident in my body. I'd love to be able to do a pull-up by the end of the year..."></textarea>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Is there something specific you want to be able to do that you currently can't?</label>
+      <div class="field-hint">In the gym, at work, or in daily life</div>
+      <textarea id="specificGoal" placeholder="Optional — e.g. carry my groceries without back pain, keep up with my kids, run a 5K..." style="min-height:70px"></textarea>
+    </div>
+
+    <div class="field">
+      <label class="field-label">How motivated are you right now to make changes? <span class="req">*</span></label>
+      <div class="scale-wrap">
+        <div class="scale-btns" id="motivationScale"></div>
+        <div class="scale-labels"><span>Not at all</span><span>Extremely motivated</span></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">What has gotten in the way of your fitness goals in the past?</label>
+      <textarea id="pastObstacles" placeholder="e.g. Work schedule, injuries, not knowing where to start, motivation..." style="min-height:70px"></textarea>
+    </div>
+  </div>
+
+  <!-- ── SECTION 3: LIFESTYLE ── -->
+  <div class="section" id="sec-3">
+    <div class="section-header">
+      <div class="section-num">03 / 06</div>
+      <div class="section-title">Lifestyle & daily habits</div>
+      <div class="section-sub">Your day-to-day life shapes your program as much as your goals do.</div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">What is your current occupation?</label>
+      <input type="text" id="occupation" placeholder="e.g. Software engineer, nurse, teacher...">
+    </div>
+
+    <div class="field">
+      <label class="field-label">How many hours per day do you typically spend sitting? <span class="req">*</span></label>
+      <div class="options" id="sittingHours">
+        <label class="option"><input type="radio" name="sitting" value="Less than 4 hours"><div class="option-dot"></div><span class="option-text">Less than 4 hours</span></label>
+        <label class="option"><input type="radio" name="sitting" value="4–6 hours"><div class="option-dot"></div><span class="option-text">4–6 hours</span></label>
+        <label class="option"><input type="radio" name="sitting" value="6–8 hours"><div class="option-dot"></div><span class="option-text">6–8 hours</span></label>
+        <label class="option"><input type="radio" name="sitting" value="8+ hours"><div class="option-dot"></div><span class="option-text">8+ hours</span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Daily activity level outside of structured exercise <span class="req">*</span></label>
+      <div class="options" id="activityLevel">
+        <label class="option"><input type="radio" name="activity" value="Mostly sedentary"><div class="option-dot"></div><span class="option-text">Mostly sedentary</span></label>
+        <label class="option"><input type="radio" name="activity" value="Light activity (walking, light housework)"><div class="option-dot"></div><span class="option-text">Light activity — walking, errands, light housework</span></label>
+        <label class="option"><input type="radio" name="activity" value="Moderately active"><div class="option-dot"></div><span class="option-text">Moderately active</span></label>
+        <label class="option"><input type="radio" name="activity" value="Very active"><div class="option-dot"></div><span class="option-text">Very active</span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Nights per week with 7 or more hours of sleep <span class="req">*</span></label>
+      <div class="options" id="sleepNights">
+        <label class="option"><input type="radio" name="sleep" value="0–1 nights"><div class="option-dot"></div><span class="option-text">0–1 nights</span></label>
+        <label class="option"><input type="radio" name="sleep" value="2–3 nights"><div class="option-dot"></div><span class="option-text">2–3 nights</span></label>
+        <label class="option"><input type="radio" name="sleep" value="4–5 nights"><div class="option-dot"></div><span class="option-text">4–5 nights</span></label>
+        <label class="option"><input type="radio" name="sleep" value="6–7 nights"><div class="option-dot"></div><span class="option-text">6–7 nights</span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Current stress level <span class="req">*</span></label>
+      <div class="scale-wrap">
+        <div class="scale-btns" id="stressScale"></div>
+        <div class="scale-labels"><span>Very low</span><span>Extremely high</span></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Current eating habits</label>
+      <div class="options" id="eatingHabits">
+        <label class="option"><input type="radio" name="eating" value="Very consistent and intentional"><div class="option-dot"></div><span class="option-text">Very consistent and intentional</span></label>
+        <label class="option"><input type="radio" name="eating" value="Generally healthy but not tracking anything"><div class="option-dot"></div><span class="option-text">Generally healthy but not tracking anything</span></label>
+        <label class="option"><input type="radio" name="eating" value="Hit or miss"><div class="option-dot"></div><span class="option-text">Hit or miss</span></label>
+        <label class="option"><input type="radio" name="eating" value="Something I would like to improve"><div class="option-dot"></div><span class="option-text">Something I would like to improve</span></label>
+        <label class="option"><input type="radio" name="eating" value="Working with a dietitian or nutritionist already"><div class="option-dot"></div><span class="option-text">Working with a dietitian or nutritionist already</span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 4: TRAINING HISTORY ── -->
+  <div class="section" id="sec-4">
+    <div class="section-header">
+      <div class="section-num">04 / 06</div>
+      <div class="section-title">Training history & experience</div>
+      <div class="section-sub">No wrong answers here — this just tells me where to start.</div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">How long have you been training with weights consistently? <span class="req">*</span></label>
+      <div class="options" id="trainingHistory">
+        <label class="option"><input type="radio" name="trainHistory" value="Brand new to strength training"><div class="option-dot"></div><span class="option-text">Brand new to strength training</span></label>
+        <label class="option"><input type="radio" name="trainHistory" value="Less than 1 year"><div class="option-dot"></div><span class="option-text">Less than 1 year</span></label>
+        <label class="option"><input type="radio" name="trainHistory" value="1–3 years"><div class="option-dot"></div><span class="option-text">1–3 years</span></label>
+        <label class="option"><input type="radio" name="trainHistory" value="3–5 years"><div class="option-dot"></div><span class="option-text">3–5 years</span></label>
+        <label class="option"><input type="radio" name="trainHistory" value="5+ years"><div class="option-dot"></div><span class="option-text">5+ years</span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">What does your current training look like?</label>
+      <textarea id="currentTraining" placeholder="e.g. Nothing structured right now, just walking. / 3x/week upper-lower split. / Only running." style="min-height:70px"></textarea>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Have you worked with a personal trainer or coach before?</label>
+      <div class="options" id="priorCoach">
+        <label class="option"><input type="radio" name="priorCoach" value="Yes, recently"><div class="option-dot"></div><span class="option-text">Yes — recently</span></label>
+        <label class="option"><input type="radio" name="priorCoach" value="Yes, but not in a while"><div class="option-dot"></div><span class="option-text">Yes — but not in a while</span></label>
+        <label class="option"><input type="radio" name="priorCoach" value="No"><div class="option-dot"></div><span class="option-text">No</span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Which of these lifts have you done before?</label>
+      <div class="field-hint">Select all that apply</div>
+      <div class="options" id="priorLifts">
+        <label class="option"><input type="checkbox" value="Squat (barbell back or front)"><div class="option-check"></div><span class="option-text">Squat — barbell back or front</span></label>
+        <label class="option"><input type="checkbox" value="Deadlift (conventional or Romanian)"><div class="option-check"></div><span class="option-text">Deadlift — conventional or Romanian</span></label>
+        <label class="option"><input type="checkbox" value="Bench press"><div class="option-check"></div><span class="option-text">Bench press</span></label>
+        <label class="option"><input type="checkbox" value="Overhead press"><div class="option-check"></div><span class="option-text">Overhead press</span></label>
+        <label class="option"><input type="checkbox" value="Pull-ups or lat pulldown"><div class="option-check"></div><span class="option-text">Pull-ups or lat pulldown</span></label>
+        <label class="option"><input type="checkbox" value="Rows (dumbbell, barbell, or cable)"><div class="option-check"></div><span class="option-text">Rows — dumbbell, barbell, or cable</span></label>
+        <label class="option"><input type="checkbox" value="Hip thrust or glute bridge"><div class="option-check"></div><span class="option-text">Hip thrust or glute bridge</span></label>
+        <label class="option"><input type="checkbox" value="None of the above"><div class="option-check"></div><span class="option-text">None of the above</span></label>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="field">
+      <label class="field-label">How many days per week can you realistically commit to strength training? <span class="req">*</span></label>
+      <div class="options" id="daysPerWeek">
+        <label class="option"><input type="radio" name="days" value="2 days"><div class="option-dot"></div><span class="option-text">2 days</span></label>
+        <label class="option"><input type="radio" name="days" value="3 days"><div class="option-dot"></div><span class="option-text">3 days</span></label>
+        <label class="option"><input type="radio" name="days" value="4 days"><div class="option-dot"></div><span class="option-text">4 days</span></label>
+        <label class="option"><input type="radio" name="days" value="5+ days"><div class="option-dot"></div><span class="option-text">5+ days</span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">How long can you dedicate to each session? <span class="req">*</span></label>
+      <div class="options" id="sessionLength">
+        <label class="option"><input type="radio" name="sessionLen" value="30–45 minutes"><div class="option-dot"></div><span class="option-text">30–45 minutes</span></label>
+        <label class="option"><input type="radio" name="sessionLen" value="45–60 minutes"><div class="option-dot"></div><span class="option-text">45–60 minutes</span></label>
+        <label class="option"><input type="radio" name="sessionLen" value="60–75 minutes"><div class="option-dot"></div><span class="option-text">60–75 minutes</span></label>
+        <label class="option"><input type="radio" name="sessionLen" value="75+ minutes"><div class="option-dot"></div><span class="option-text">75+ minutes</span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Equipment you have access to</label>
+      <div class="field-hint">Select all that apply</div>
+      <div class="options" id="equipment">
+        <label class="option"><input type="checkbox" value="Bodyweight only"><div class="option-check"></div><span class="option-text">Bodyweight only</span></label>
+        <label class="option"><input type="checkbox" value="Resistance bands"><div class="option-check"></div><span class="option-text">Resistance bands</span></label>
+        <label class="option"><input type="checkbox" value="Dumbbells"><div class="option-check"></div><span class="option-text">Dumbbells</span></label>
+        <label class="option"><input type="checkbox" value="Kettlebells"><div class="option-check"></div><span class="option-text">Kettlebells</span></label>
+        <label class="option"><input type="checkbox" value="Barbell and plates"><div class="option-check"></div><span class="option-text">Barbell and plates</span></label>
+        <label class="option"><input type="checkbox" value="Squat rack or power rack"><div class="option-check"></div><span class="option-text">Squat rack or power rack</span></label>
+        <label class="option"><input type="checkbox" value="Cable machine"><div class="option-check"></div><span class="option-text">Cable machine</span></label>
+        <label class="option"><input type="checkbox" value="Pull-up bar"><div class="option-check"></div><span class="option-text">Pull-up bar</span></label>
+        <label class="option"><input type="checkbox" value="Full commercial gym access"><div class="option-check"></div><span class="option-text">Full commercial gym access</span></label>
+      </div>
+      <div style="margin-top:10px">
+        <input type="text" id="equipmentOther" placeholder="Other equipment (optional)...">
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 5: MEDICAL ── -->
+  <div class="section" id="sec-5">
+    <div class="section-header">
+      <div class="section-num">05 / 06</div>
+      <div class="section-title">Health & medical history</div>
+      <div class="section-sub">These questions help me keep your program safe. Everything you share is strictly confidential.</div>
+    </div>
+
+    <div class="conf-note">🔒 Your health information is kept strictly confidential and used only to design a safe program for you.</div>
+
+    <div class="field">
+      <label class="field-label">Have you been diagnosed with or treated for any of the following?</label>
+      <div class="field-hint">Select all that apply</div>
+      <div class="options" id="medConditions">
+        <label class="option"><input type="checkbox" value="Heart disease or cardiovascular condition"><div class="option-check"></div><span class="option-text">Heart disease or cardiovascular condition</span></label>
+        <label class="option"><input type="checkbox" value="High blood pressure"><div class="option-check"></div><span class="option-text">High blood pressure</span></label>
+        <label class="option"><input type="checkbox" value="Diabetes (Type 1 or 2)"><div class="option-check"></div><span class="option-text">Diabetes — Type 1 or 2</span></label>
+        <label class="option"><input type="checkbox" value="Respiratory condition (asthma, COPD, etc.)"><div class="option-check"></div><span class="option-text">Respiratory condition — asthma, COPD, etc.</span></label>
+        <label class="option"><input type="checkbox" value="Osteoporosis or osteopenia"><div class="option-check"></div><span class="option-text">Osteoporosis or osteopenia</span></label>
+        <label class="option"><input type="checkbox" value="Cancer (current or recent history)"><div class="option-check"></div><span class="option-text">Cancer — current or recent history</span></label>
+        <label class="option"><input type="checkbox" value="Autoimmune or inflammatory condition"><div class="option-check"></div><span class="option-text">Autoimmune or inflammatory condition</span></label>
+        <label class="option"><input type="checkbox" value="Hypermobility / EDS / HSD"><div class="option-check"></div><span class="option-text">Hypermobility / EDS / HSD</span></label>
+        <label class="option"><input type="checkbox" value="Neurological condition"><div class="option-check"></div><span class="option-text">Neurological condition</span></label>
+        <label class="option"><input type="checkbox" value="None of the above"><div class="option-check"></div><span class="option-text">None of the above</span></label>
+      </div>
+      <div style="margin-top:10px">
+        <input type="text" id="medOther" placeholder="Other condition (optional)...">
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Are you currently taking any prescription medications?</label>
+      <div class="options" id="medications">
+        <label class="option"><input type="radio" name="meds" value="No"><div class="option-dot"></div><span class="option-text">No</span></label>
+        <label class="option"><input type="radio" name="meds" value="Yes"><div class="option-dot"></div><span class="option-text">Yes — please list below</span></label>
+      </div>
+      <div class="conditional" id="medsDetail">
+        <textarea placeholder="List medications here..." style="min-height:60px;margin-top:10px"></textarea>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Are you currently pregnant or postpartum (within the last 12 months)?</label>
+      <div class="options" id="pregnant">
+        <label class="option"><input type="radio" name="pregnant" value="No"><div class="option-dot"></div><span class="option-text">No</span></label>
+        <label class="option"><input type="radio" name="pregnant" value="Yes"><div class="option-dot"></div><span class="option-text">Yes — please specify</span></label>
+      </div>
+      <div class="conditional" id="pregnantDetail">
+        <input type="text" placeholder="Please specify..." style="margin-top:10px">
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Have you had any surgeries in the last 5 years?</label>
+      <div class="options" id="surgeries">
+        <label class="option"><input type="radio" name="surgery" value="No"><div class="option-dot"></div><span class="option-text">No</span></label>
+        <label class="option"><input type="radio" name="surgery" value="Yes"><div class="option-dot"></div><span class="option-text">Yes — please describe</span></label>
+      </div>
+      <div class="conditional" id="surgeryDetail">
+        <textarea placeholder="Describe surgery, date, and current recovery status..." style="min-height:60px;margin-top:10px"></textarea>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Do you have any current or recurring injuries, pain, or physical limitations?</label>
+      <div class="options" id="injuries">
+        <label class="option"><input type="radio" name="injury" value="No"><div class="option-dot"></div><span class="option-text">No</span></label>
+        <label class="option"><input type="radio" name="injury" value="Yes"><div class="option-dot"></div><span class="option-text">Yes — please describe</span></label>
+      </div>
+      <div class="conditional" id="injuryDetail">
+        <textarea placeholder="Include location, how long it's been present, and what makes it better or worse..." style="min-height:80px;margin-top:10px"></textarea>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Average daily pain or discomfort level</label>
+      <div class="scale-wrap">
+        <div class="scale-btns" id="painScale"></div>
+        <div class="scale-labels"><span>0 — no pain</span><span>10 — worst imaginable</span></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Are there movements, exercises, or positions that consistently make symptoms worse?</label>
+      <textarea id="aggravating" placeholder="e.g. Squats hurt my left knee. Overhead pressing causes shoulder pain. Leave blank if not applicable." style="min-height:70px"></textarea>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Are you currently under the care of a physical therapist, orthopedic specialist, or other provider?</label>
+      <div class="options" id="currentProvider">
+        <label class="option"><input type="radio" name="provider" value="No"><div class="option-dot"></div><span class="option-text">No</span></label>
+        <label class="option"><input type="radio" name="provider" value="Yes"><div class="option-dot"></div><span class="option-text">Yes — please describe</span></label>
+      </div>
+      <div class="conditional" id="providerDetail">
+        <input type="text" placeholder="Provider type and what you're being treated for..." style="margin-top:10px">
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 6: LOGISTICS ── -->
+  <div class="section" id="sec-6">
+    <div class="section-header">
+      <div class="section-num">06 / 06</div>
+      <div class="section-title">Logistics & communication</div>
+      <div class="section-sub">Last section — almost done.</div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">How do you prefer to receive your training program?</label>
+      <div class="options" id="programDelivery">
+        <label class="option"><input type="radio" name="delivery" value="Google Doc (shareable, I can track progress)"><div class="option-dot"></div><span class="option-text">Google Doc — shareable, I can track progress</span></label>
+        <label class="option"><input type="radio" name="delivery" value="PDF document"><div class="option-dot"></div><span class="option-text">PDF document</span></label>
+        <label class="option"><input type="radio" name="delivery" value="No preference"><div class="option-dot"></div><span class="option-text">No preference</span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Preferred communication for check-ins and questions</label>
+      <div class="options" id="commPref">
+        <label class="option"><input type="radio" name="comm" value="Email"><div class="option-dot"></div><span class="option-text">Email</span></label>
+        <label class="option"><input type="radio" name="comm" value="Text / SMS"><div class="option-dot"></div><span class="option-text">Text / SMS</span></label>
+        <label class="option"><input type="radio" name="comm" value="WhatsApp"><div class="option-dot"></div><span class="option-text">WhatsApp</span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Best days or times for virtual check-ins</label>
+      <input type="text" id="checkInTimes" placeholder="e.g. Weekday evenings, Sunday mornings...">
+    </div>
+
+    <div class="field">
+      <label class="field-label">Anything else you'd like me to know before we get started?</label>
+      <textarea id="anythingElse" placeholder="Anything at all — your schedule, past experiences, things you're nervous about, specific preferences..." style="min-height:90px"></textarea>
+    </div>
+  </div>
+
+</div><!-- end form-wrap -->
+
+<!-- NAV BUTTONS -->
+<div class="nav-wrap" id="navWrap">
+  <button class="btn btn-back" id="backBtn" onclick="navigate(-1)" style="display:none">Back</button>
+  <button class="btn btn-next" id="nextBtn" onclick="navigate(1)">Next →</button>
+</div>
+
+<!-- THANK YOU -->
+<div id="thank-you">
+  <div class="thankyou-wrap">
+    <div class="thankyou-icon">✓</div>
+    <div class="thankyou-title">Thank you!</div>
+    <p class="thankyou-sub">Your intake form has been submitted. I'll review your answers before our first session and be in touch within 2 business days.<br><br>I'm looking forward to working with you.</p>
+  </div>
+</div>
+
+<script>
+const TOTAL_SECTIONS = 6;
+let currentSection = 1;
+
+const sectionNames = [
+  '', 'About you', 'Your goals', 'Lifestyle',
+  'Training history', 'Health history', 'Logistics'
+];
+
+// Build pain/stress/motivation scales
+function buildScale(containerId, low=1, high=10) {
+  const c = document.getElementById(containerId);
+  if (!c) return;
+  for (let i = low; i <= high; i++) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'scale-btn';
+    btn.textContent = i;
+    btn.onclick = () => {
+      c.querySelectorAll('.scale-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+    };
+    c.appendChild(btn);
+  }
+}
+buildScale('motivationScale', 1, 10);
+buildScale('stressScale', 1, 10);
+buildScale('painScale', 0, 10);
+
+// Radio options
+document.querySelectorAll('.option input[type=radio]').forEach(input => {
+  input.addEventListener('change', () => {
+    const group = input.name;
+    document.querySelectorAll(`input[name="${group}"]`).forEach(i => {
+      i.closest('.option').classList.remove('selected');
+    });
+    input.closest('.option').classList.add('selected');
+
+    // Conditional reveals
+    const conditionals = {
+      'meds': 'medsDetail',
+      'pregnant': 'pregnantDetail',
+      'surgery': 'surgeryDetail',
+      'injury': 'injuryDetail',
+      'provider': 'providerDetail',
+    };
+    if (conditionals[group]) {
+      const el = document.getElementById(conditionals[group]);
+      if (el) el.classList.toggle('show', input.value === 'Yes');
+    }
+  });
+});
+
+// Checkbox options
+document.querySelectorAll('.option input[type=checkbox]').forEach(input => {
+  input.addEventListener('change', () => {
+    input.closest('.option').classList.toggle('selected', input.checked);
+  });
+});
+
+function updateProgress() {
+  const pct = Math.round(((currentSection - 1) / TOTAL_SECTIONS) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressSection').textContent = `Section ${currentSection} of ${TOTAL_SECTIONS} — ${sectionNames[currentSection]}`;
+  document.getElementById('progressPct').textContent = pct + '%';
+}
+
+function showSection(n) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById('sec-' + n);
+  if (el) { el.classList.add('active'); window.scrollTo(0, 0); }
+  document.getElementById('backBtn').style.display = n === 1 ? 'none' : '';
+  document.getElementById('nextBtn').textContent = n === TOTAL_SECTIONS ? 'Submit →' : 'Next →';
+  document.getElementById('nextBtn').className = n === TOTAL_SECTIONS ? 'btn btn-submit' : 'btn btn-next';
+  updateProgress();
+}
+
+function navigate(dir) {
+  if (dir === 1 && currentSection === TOTAL_SECTIONS) {
+    submitForm();
+    return;
+  }
+  currentSection = Math.max(1, Math.min(TOTAL_SECTIONS, currentSection + dir));
+  showSection(currentSection);
+}
+
+function gatherData() {
+  const val = id => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
+  const radio = name => { const el = document.querySelector(`input[name="${name}"]:checked`); return el ? el.value : 'not answered'; };
+  const checks = id => [...document.querySelectorAll(`#${id} input[type=checkbox]:checked`)].map(c => c.value);
+  const scale = id => { const el = document.querySelector(`#${id} .scale-btn.selected`); return el ? el.textContent : 'not answered'; };
+
+  return {
+    // Section 1
+    fullName: val('fullName'),
+    dob: val('dob'),
+    pronouns: val('pronouns'),
+    email: val('email'),
+    phone: val('phone'),
+    referral: val('referral'),
+    // Section 2
+    primaryGoal: radio('primaryGoal'),
+    goalWords: val('goalWords'),
+    specificGoal: val('specificGoal'),
+    motivation: scale('motivationScale'),
+    pastObstacles: val('pastObstacles'),
+    // Section 3
+    occupation: val('occupation'),
+    sittingHours: radio('sitting'),
+    activityLevel: radio('activity'),
+    sleepNights: radio('sleep'),
+    stressLevel: scale('stressScale'),
+    eatingHabits: radio('eating'),
+    // Section 4
+    trainingHistory: radio('trainHistory'),
+    currentTraining: val('currentTraining'),
+    priorCoach: radio('priorCoach'),
+    priorLifts: checks('priorLifts').join(', ') || 'none selected',
+    daysPerWeek: radio('days'),
+    sessionLength: radio('sessionLen'),
+    equipment: [...checks('equipment'), val('equipmentOther')].filter(Boolean).join(', ') || 'none selected',
+    // Section 5
+    medConditions: [...checks('medConditions'), val('medOther')].filter(Boolean).join(', ') || 'none selected',
+    medications: radio('meds'),
+    pregnant: radio('pregnant'),
+    surgeries: radio('surgery'),
+    injuries: radio('injury'),
+    painLevel: scale('painScale'),
+    aggravating: val('aggravating'),
+    currentProvider: radio('provider'),
+    // Section 6
+    programDelivery: radio('delivery'),
+    commPref: radio('comm'),
+    checkInTimes: val('checkInTimes'),
+    anythingElse: val('anythingElse'),
+  };
+}
+
+function submitForm() {
+  const d = gatherData();
+  if (!d.fullName) { alert('Please enter your full name before submitting.'); return; }
+
+  const body = `STRENGTH TRAINING INTAKE — ${d.fullName}
+${'═'.repeat(50)}
+
+SECTION 1 — ABOUT YOU
+Name: ${d.fullName}
+Date of birth: ${d.dob || 'not provided'}
+Pronouns: ${d.pronouns || 'not provided'}
+Email: ${d.email}
+Phone: ${d.phone || 'not provided'}
+Referred by: ${d.referral || 'not answered'}
+
+SECTION 2 — GOALS
+Primary goal: ${d.primaryGoal}
+Goal in their words: ${d.goalWords || 'not provided'}
+Specific ability goal: ${d.specificGoal || 'not provided'}
+Motivation level: ${d.motivation}/10
+Past obstacles: ${d.pastObstacles || 'not provided'}
+
+SECTION 3 — LIFESTYLE
+Occupation: ${d.occupation || 'not provided'}
+Sitting hours/day: ${d.sittingHours}
+Daily activity level: ${d.activityLevel}
+Sleep (7+ hr nights/wk): ${d.sleepNights}
+Stress level: ${d.stressLevel}/10
+Eating habits: ${d.eatingHabits}
+
+SECTION 4 — TRAINING HISTORY
+Training experience: ${d.trainingHistory}
+Current training: ${d.currentTraining || 'not provided'}
+Prior coach: ${d.priorCoach}
+Prior lifts: ${d.priorLifts}
+Days/week available: ${d.daysPerWeek}
+Session length available: ${d.sessionLength}
+Equipment: ${d.equipment}
+
+SECTION 5 — HEALTH & MEDICAL
+Medical conditions: ${d.medConditions}
+Medications: ${d.medications}
+Pregnant/postpartum: ${d.pregnant}
+Recent surgeries: ${d.surgeries}
+Current injuries: ${d.injuries}
+Daily pain level: ${d.painLevel}/10
+Aggravating movements: ${d.aggravating || 'none noted'}
+Under provider care: ${d.currentProvider}
+
+SECTION 6 — LOGISTICS
+Program delivery preference: ${d.programDelivery}
+Communication preference: ${d.commPref}
+Check-in availability: ${d.checkInTimes || 'not provided'}
+Additional notes: ${d.anythingElse || 'none'}`;
+
+  const subject = encodeURIComponent(`Strength Training Intake — ${d.fullName}`);
+  const bodyEncoded = encodeURIComponent(body);
+  window.location.href = `mailto:?subject=${subject}&body=${bodyEncoded}`;
+
+  // Show thank you
+  setTimeout(() => {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById('navWrap').style.display = 'none';
+    document.querySelector('.progress-wrap').style.display = 'none';
+    document.getElementById('thank-you').classList.add('active');
+    document.getElementById('progressFill').style.width = '100%';
+  }, 400);
+}
+
+// Init
+showSection(1);
+</script>
+</body>
+</html>
